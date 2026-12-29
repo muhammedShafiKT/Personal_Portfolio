@@ -8,7 +8,7 @@ export default function Contact() {
   const { copy, copied } = useClipboard();
 
   return (
-    <section className="section" id="contact">
+    <section className="section section-bordered" id="contact">
       <div className="wrap">
         <Reveal className="section-head">
           <span className="eyebrow">05 — Get In Touch</span>
@@ -35,6 +35,7 @@ export default function Contact() {
                 Send Direct Email →
               </a>
               <button
+                type="button"
                 className="btn btn-ghost"
                 onClick={() => copy(profile.email)}
               >

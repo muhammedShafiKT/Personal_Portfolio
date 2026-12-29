@@ -25,7 +25,7 @@ export default function Capabilities() {
       : capabilities.filter((c) => c.categoryKey === selectedFilter);
 
   return (
-    <section className="section" id="capabilities" style={{ paddingTop: 0 }}>
+    <section className="section section-bordered" id="capabilities">
       <div className="wrap">
         <Reveal className="section-head">
           <span className="eyebrow">02 — Technical Proficiencies</span>
@@ -38,7 +38,9 @@ export default function Capabilities() {
         <Reveal className="skills-filter-bar">
           {filterCategories.map((f) => (
             <button
+              type="button"
               key={f.key}
+              aria-pressed={selectedFilter === f.key}
               className={`filter-btn ${selectedFilter === f.key ? "active" : ""}`}
               onClick={() => setSelectedFilter(f.key)}
             >

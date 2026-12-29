@@ -9,7 +9,6 @@ export const profile = {
   phone: "+91 81378 32789",
   phoneHref: "tel:+918137832789",
   resumePath: "/assets/Muhammed_Shafi_KT_Full_Stack_Developer.pdf",
-  portraitPath: "/assets/portrait-env.png",
   github: "https://github.com/muhammedShafiKT",
   linkedin: "https://www.linkedin.com/in/muhammedshafikt",
   portfolioUrl: "https://muhammedshafikt-fullstack-developer.vercel.app",
@@ -157,6 +156,22 @@ export type CommerceModule = {
   detail: string;
 };
 
+export type StackTableRow = {
+  area: string;
+  technologies: string;
+};
+
+export type ArchitectureLane = {
+  id: string;
+  label: string;
+  nodes: { label: string; sub?: string; tone?: "default" | "accent" | "async" }[];
+};
+
+export type ArchitectureDiagram = {
+  summary: string;
+  lanes: ArchitectureLane[];
+};
+
 export type Project = {
   index: string;
   name: string;
@@ -167,16 +182,21 @@ export type Project = {
   githubUrl: string;
   shots?: Shot[];
   architecture?: ProjectArchitecture;
+  architectureDiagram?: ArchitectureDiagram;
   roles?: EventRole[];
   ragStages?: RagStage[];
   commerceModules?: CommerceModule[];
   metrics?: { label: string; value: string }[];
-  problem: string;
-  solution: string;
+  overview?: string;
+  problem?: string;
+  solution?: string;
   features: string[];
-  flow: string[];
+  flow?: string[];
   decisions: { label: string; detail: string }[];
-  authDeployment: string;
+  decisionsTitle?: string;
+  authDeployment?: string;
+  deploymentTitle?: string;
+  stackTable?: StackTableRow[];
   stack: string[];
 };
 
@@ -418,6 +438,101 @@ export const projects: Project[] = [
     ],
     authDeployment: "JWT authentication with Google OAuth and role-based authorization. Frontend deployed on Vercel, Express REST API with MongoDB and Cloudinary.",
     stack: ["React.js", "Redux Toolkit", "Node.js", "Express.js", "MongoDB", "Razorpay", "Cloudinary"],
+  },
+  {
+    index: "05 / MICROSERVICES BILLING SYSTEM",
+    name: "Mini Billing System",
+    badge: "Microservices · Practical Assessment",
+    year: "2026",
+    tagline: "A full-stack billing application built on microservices, developed for the Kabani Tech Round 2 practical assessment.",
+    githubUrl: "https://github.com/muhammedShafiKT/assessment-billing-system",
+    metrics: [
+      { label: "Architecture", value: "Microservices + Gateway" },
+      { label: "Async Queue", value: "Redis + BullMQ" },
+      { label: "Live Updates", value: "Socket.IO" },
+      { label: "Deployment", value: "Docker on AWS EC2" },
+    ],
+    overview: "A full-stack billing application built on microservices, developed for the Kabani Tech Round 2 practical assessment. Users can manage customers, create invoices, track payments and receive real-time notifications. It is containerized with Docker and deployed on AWS EC2.",
+    architectureDiagram: {
+      summary: "The frontend talks only to an API gateway, which routes requests to separate services. A background worker processes queued jobs so invoice requests do not wait on notification handling.",
+      lanes: [
+        {
+          id: "request-path",
+          label: "Request path",
+          nodes: [
+            { label: "Browser", sub: "Client UI" },
+            { label: "Nginx", sub: "Reverse Proxy" },
+            { label: "Next.js frontend", sub: "Next.js 15" },
+            { label: "API Gateway", sub: "Single Entry Point", tone: "accent" },
+            { label: "Auth Service / Billing Service", sub: "Express Services", tone: "accent" },
+            { label: "MongoDB Atlas", sub: "Mongoose" },
+          ],
+        },
+        {
+          id: "notification-path",
+          label: "Notification path",
+          nodes: [
+            { label: "Billing Service", sub: "Enqueues Job", tone: "accent" },
+            { label: "Redis (BullMQ)", sub: "Job Queue", tone: "async" },
+            { label: "Worker", sub: "Async Processing", tone: "async" },
+            { label: "Redis", sub: "Pub / Event Relay", tone: "async" },
+            { label: "API Gateway (Socket.IO)", sub: "JWT Handshake", tone: "accent" },
+            { label: "Browser", sub: "Live Notification" },
+          ],
+        },
+      ],
+    },
+    features: [
+      "Authentication: registration and login with JWT access tokens and refresh cookie rotation.",
+      "Customers: searchable directory with create and edit. A customer with invoices cannot be deleted.",
+      "Invoices: line items, Paid and Unpaid filters, printable detail view, and editing locked once paid.",
+      "Dashboard: summary cards, paid versus unpaid revenue, and recent invoices.",
+      "Notifications: live updates when an invoice is created.",
+      "Interface: responsive layout with light and dark mode, redesigned using Google Stitch design tokens.",
+    ],
+    decisionsTitle: "Engineering Highlights",
+    decisions: [
+      {
+        label: "Accurate money handling",
+        detail: "amounts are converted to integer cents and all totals are calculated on the backend, avoiding floating-point rounding errors.",
+      },
+      {
+        label: "Safe retries",
+        detail: "notification jobs retry up to three times with exponential backoff, and the worker checks for an existing record to avoid duplicates.",
+      },
+      {
+        label: "Secured real-time channel",
+        detail: "the gateway verifies the JWT during the Socket.IO handshake and sends each user only their own events.",
+      },
+    ],
+    deploymentTitle: "Deployment",
+    authDeployment: "A push to the main branch triggers GitHub Actions, which builds the Docker images and pushes them to Docker Hub. It then connects to the EC2 server over SSH to pull and start them. Nginx is the public entry point and also proxies WebSocket traffic.",
+    stackTable: [
+      { area: "Frontend", technologies: "Next.js 15, Tailwind CSS, Axios, Socket.IO client" },
+      { area: "Backend", technologies: "Node.js, Express, MongoDB Atlas, Mongoose" },
+      { area: "Messaging", technologies: "Redis, BullMQ, Socket.IO" },
+      { area: "DevOps", technologies: "Docker, Docker Compose, GitHub Actions, Docker Hub, AWS EC2, Nginx, Certbot" },
+    ],
+    stack: [
+      "Next.js 15",
+      "Tailwind CSS",
+      "Axios",
+      "Socket.IO client",
+      "Node.js",
+      "Express",
+      "MongoDB Atlas",
+      "Mongoose",
+      "Redis",
+      "BullMQ",
+      "Socket.IO",
+      "Docker",
+      "Docker Compose",
+      "GitHub Actions",
+      "Docker Hub",
+      "AWS EC2",
+      "Nginx",
+      "Certbot",
+    ],
   },
 ];
 

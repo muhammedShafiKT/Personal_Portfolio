@@ -1,5 +1,9 @@
-import { profile } from "@/lib/data";
+import { profile, projects } from "@/lib/data";
 import Terminal from "./Terminal";
+
+function toSlug(name: string) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
 
 export default function Hero() {
   return (
@@ -8,15 +12,14 @@ export default function Hero() {
         <div className="hero-grid">
           <div className="hero-left">
             <div className="hero-avail">
-              <span className="status-dot" />
+              <span className="status-dot" aria-hidden="true" />
               <span>{profile.location} · Open to Full Stack / MERN Roles</span>
             </div>
 
             <h1 className="hero-title">
-              <span className="name-gradient">Muhammed</span>
+              Muhammed
               <br />
-              <span className="name-gradient">Shafi</span>
-              <span className="accent-dot"> KT.</span>
+              Shafi<span className="accent-dot"> KT.</span>
             </h1>
 
             <p className="hero-role-lead">
@@ -33,8 +36,8 @@ export default function Hero() {
                 <span className="hud-lbl">Hands-on Experience</span>
               </div>
               <div className="hud-pill">
-                <span className="hud-val">4 Systems</span>
-                <span className="hud-lbl">Featured Products</span>
+                <span className="hud-val">{projects.length} Systems</span>
+                <span className="hud-lbl">Featured Projects</span>
               </div>
               <div className="hud-pill">
                 <span className="hud-val">MERN + Py</span>
@@ -77,26 +80,34 @@ export default function Hero() {
           </div>
 
           <div className="hero-right">
-            <div className="portrait-container">
-              <div className="corner-bracket tl" />
-              <div className="corner-bracket tr" />
-              <div className="corner-bracket bl" />
-              <div className="corner-bracket br" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={profile.portraitPath}
-                alt="Muhammed Shafi KT - Full Stack Developer"
-                width={480}
-                height={580}
-              />
-              <div className="portrait-overlay" />
-              <div className="portrait-meta">
-                <span className="portrait-name">Muhammed Shafi KT</span>
-                <span className="portrait-role">Full Stack Developer (MERN) · Bridgeon Solutions</span>
-              </div>
-            </div>
-
             <Terminal />
+
+            <nav className="hero-index-card" aria-label="Featured case studies index">
+              <div className="hero-index-title">
+                <span>Featured Case Studies</span>
+                <span>01 — 0{projects.length}</span>
+              </div>
+              <ul className="hero-index-list">
+                {projects.map((p, idx) => (
+                  <li key={p.name}>
+                    <a
+                      href={`#project-${toSlug(p.name)}`}
+                      className="hero-index-link"
+                    >
+                      <span className="hero-index-left">
+                        <span className="hero-index-num">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <span className="hero-index-name">{p.name}</span>
+                      </span>
+                      <span className="hero-index-tag">
+                        {p.badge ?? p.year}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </div>
       </div>

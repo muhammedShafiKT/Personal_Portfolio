@@ -3,7 +3,7 @@ import Reveal from "./Reveal";
 
 export default function Experience() {
   return (
-    <section className="section" id="experience">
+    <section className="section section-bordered" id="experience">
       <div className="wrap">
         <Reveal className="section-head">
           <span className="eyebrow">04 — Career &amp; Education</span>

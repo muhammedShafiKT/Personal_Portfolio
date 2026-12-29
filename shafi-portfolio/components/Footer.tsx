@@ -1,12 +1,14 @@
 "use client";
 
 import { profile } from "@/lib/data";
+import { useReducedMotion } from "@/lib/hooks";
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const reducedMotion = useReducedMotion();
 
   function scrollToTop() {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
   }
 
   return (
@@ -33,8 +35,9 @@ export default function Footer() {
             Resume PDF
           </a>
           <button
+            type="button"
+            className="footer-top-btn"
             onClick={scrollToTop}
-            style={{ color: "var(--accent-amber)", cursor: "pointer", fontFamily: "var(--mono)", fontSize: 13 }}
             aria-label="Scroll back to top"
           >
             Back to Top ↑
