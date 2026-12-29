@@ -34,8 +34,7 @@ export default function About() {
               <div className="fact-row" key={f.k}>
                 <span className="fact-label">{f.k}</span>
                 <span
-                  className="fact-val"
-                  style={f.accent ? { color: "var(--accent-emerald)", fontWeight: 700 } : undefined}
+                  className={`fact-val ${f.accent ? "fact-val-accent" : ""}`}
                 >
                   {f.v}
                 </span>

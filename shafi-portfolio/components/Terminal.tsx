@@ -84,6 +84,7 @@ export default function Terminal() {
           <span className="term-title">shafi@developer-box: ~ (zsh)</span>
         </div>
         <button
+          type="button"
           className="term-copy-btn"
           onClick={handleCopySession}
           aria-label="Copy terminal log"

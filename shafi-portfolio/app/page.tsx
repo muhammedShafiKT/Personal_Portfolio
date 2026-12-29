@@ -12,15 +12,20 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <ScrollProgress />
       <Header />
-      <Hero />
-      <StackMarquee />
-      <About />
-      <Capabilities />
-      <Projects />
-      <Experience />
-      <Contact />
+      <main id="main-content">
+        <Hero />
+        <StackMarquee />
+        <About />
+        <Capabilities />
+        <Projects />
+        <Experience />
+        <Contact />
+      </main>
       <Footer />
     </>
   );

@@ -3,13 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 
 /** Adds/removes an "in" class once the element crosses the viewport threshold. */
-export function useReveal<T extends HTMLElement>(threshold = 0.12) {
+export function useReveal<T extends HTMLElement>(threshold = 0.08) {
   const ref = useRef<T | null>(null);
   const [isIn, setIsIn] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setIsIn(true);
+      return;
+    }
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -19,7 +23,7 @@ export function useReveal<T extends HTMLElement>(threshold = 0.12) {
           }
         });
       },
-      { threshold }
+      { threshold, rootMargin: "0px 0px -30px 0px" }
     );
     io.observe(el);
     return () => io.disconnect();
@@ -28,12 +32,15 @@ export function useReveal<T extends HTMLElement>(threshold = 0.12) {
   return { ref, isIn };
 }
 
-/** Returns true once, on mount, based on the user's motion preference. Safe for SSR. */
+/** Returns true based on the user's motion preference and stays in sync on change. Safe for SSR. */
 export function useReducedMotion() {
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReduced(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
   }, []);
   return reduced;
 }
