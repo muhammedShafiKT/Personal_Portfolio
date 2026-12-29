@@ -20,7 +20,7 @@ export const facts = [
   { k: "EXPERIENCE", v: "1 Year Hands-on Experience", accent: true },
   { k: "CORE STACK", v: "React.js · Node.js · Express.js · MongoDB · TypeScript" },
   { k: "AI & SYSTEMS", v: "RAG Pipelines · pgvector · Redis · Docker · AWS" },
-  { k: "EDUCATION", v: "BCA, SGOU Kerala — Expected 2026" },
+  { k: "EDUCATION", v: "BCA, SGOU Kerala — Expected 2027" },
   { k: "STATUS", v: "Open to opportunities", accent: true },
 ];
 
@@ -35,6 +35,7 @@ export const stackMarquee = [
   "PostgreSQL",
   "FastAPI",
   "Python",
+  "Microservices",
   "RAG & pgvector",
   "Docker",
   "Redis",
@@ -42,13 +43,14 @@ export const stackMarquee = [
   "AWS EC2",
   "AWS S3",
   "Cloudflare R2",
+  "Nginx",
   "Socket.IO",
   "Zod",
   "OpenAI SDK",
   "Gemini",
   "Tailwind CSS",
   "Prisma",
-  "CI/CD",
+  "GitHub Actions CI/CD",
 ];
 
 export type CapabilityGroup = {
@@ -74,8 +76,8 @@ export const capabilities: CapabilityGroup[] = [
     categoryKey: "frontend",
     title: "Frontend Engineering",
     icon: "❖",
-    description: "Component architecture, predictable state management, and responsive high-performance interfaces.",
-    items: ["React.js", "Next.js", "Redux Toolkit", "Tailwind CSS", "Recharts"],
+    description: "Component architecture, predictable state management, responsive interfaces, and search/AI discoverability.",
+    items: ["React.js", "Next.js", "Redux Toolkit", "Tailwind CSS", "Recharts", "SEO", "AEO", "GEO"],
   },
   {
     num: "03",
@@ -83,7 +85,7 @@ export const capabilities: CapabilityGroup[] = [
     title: "Backend & APIs",
     icon: "⛁",
     description: "Scalable REST APIs, asynchronous schema validation, background job queues, and WebSockets.",
-    items: ["Node.js", "Express.js", "FastAPI", "REST API Development", "Socket.IO", "Zod", "BullMQ"],
+    items: ["Node.js", "Express.js", "FastAPI", "REST API Development", "Microservices", "Socket.IO", "BullMQ", "Zod"],
   },
   {
     num: "04",
@@ -99,7 +101,7 @@ export const capabilities: CapabilityGroup[] = [
     title: "Cloud & DevOps",
     icon: "☁",
     description: "Cloud servers, distributed object storage, multi-stage Docker containerization, and automated CI/CD.",
-    items: ["AWS EC2", "AWS S3", "Cloudflare R2", "Vercel", "Docker", "CI/CD"],
+    items: ["AWS EC2", "AWS S3", "Cloudflare R2", "Vercel", "Docker", "GitHub Actions CI/CD", "Nginx"],
   },
   {
     num: "06",
@@ -127,7 +129,7 @@ export const capabilities: CapabilityGroup[] = [
   },
 ];
 
-export type Shot = { src: string; url: string; alt: string };
+export type Shot = { src: string; url: string; alt: string; width?: number; height?: number };
 
 export type ProjectArchitecture = {
   summary: string;
@@ -216,10 +218,10 @@ export const projects: Project[] = [
       { label: "Intelligence", value: "OpenAI SDK" },
     ],
     shots: [
-      { src: "/assets/insightflow-hero.png", url: "insightflow-ai88.vercel.app/home", alt: "InsightFlow landing page — AI-powered data analytics for the modern enterprise" },
-      { src: "/assets/insightflow-datasets.png", url: "insightflow-ai88.vercel.app/datasets", alt: "InsightFlow dataset ingestion screen with drag-and-drop upload" },
-      { src: "/assets/insightflow-dashboard.png", url: "insightflow-ai88.vercel.app/datasets/.../dashboard", alt: "InsightFlow operational intelligence dashboard with generated charts" },
-      { src: "/assets/insightflow-chat.png", url: "insightflow-ai88.vercel.app/chat/...", alt: "InsightFlow AI chat interface answering questions about an uploaded dataset" },
+      { src: "/assets/insightflow-hero.png", url: "insightflow-ai88.vercel.app/home", alt: "InsightFlow landing page — AI-powered data analytics for the modern enterprise", width: 800, height: 405 },
+      { src: "/assets/insightflow-datasets.png", url: "insightflow-ai88.vercel.app/datasets", alt: "InsightFlow dataset ingestion screen with drag-and-drop upload", width: 800, height: 405 },
+      { src: "/assets/insightflow-dashboard.png", url: "insightflow-ai88.vercel.app/datasets/.../dashboard", alt: "InsightFlow operational intelligence dashboard with generated charts", width: 800, height: 403 },
+      { src: "/assets/insightflow-chat.png", url: "insightflow-ai88.vercel.app/chat/...", alt: "InsightFlow AI chat interface answering questions about an uploaded dataset", width: 800, height: 401 },
     ],
     problem: "Transforming raw, unstructured datasets into executive-ready dashboards traditionally demands manual cleaning, SQL authoring, schema guesswork, and manual chart design.",
     solution: "Built a multi-stage analytics pipeline that ingests datasets, profiles distributions, validates schema integrity, and automatically generates interactive dashboards alongside a conversational AI assistant.",
@@ -401,7 +403,7 @@ export const projects: Project[] = [
     year: "2026",
     tagline: "Production-ready e-commerce platform with product catalog management, dynamic coupon engine, and Razorpay checkout.",
     liveUrl: "https://luxoraaa.vercel.app",
-    githubUrl: "https://github.com/muhammedShafiKT/E-commerce-frontend-backened",
+    githubUrl: "https://github.com/muhammedShafiKT/E-commerce-frontend-backened-",
     metrics: [
       { label: "Payment Gateway", value: "Razorpay (Cards/UPI/COD)" },
       { label: "Access Control", value: "Superadmin / Admin / User" },
@@ -415,11 +417,11 @@ export const projects: Project[] = [
       { name: "Cloudinary CDN", detail: "Automatic image transformation, responsive thumbnail compression, and fast global CDN asset delivery." },
     ],
     shots: [
-      { src: "/assets/luxora-home.png", url: "luxoraaa.vercel.app", alt: "Luxora storefront home page — online store of furniture inspired by nature" },
-      { src: "/assets/luxora-products.png", url: "luxoraaa.vercel.app/products", alt: "Luxora product grid with wooden furniture pieces" },
-      { src: "/assets/luxora-product-detail.png", url: "luxoraaa.vercel.app/products/...", alt: "Luxora product detail page for a sculptural curved wooden bookshelf" },
-      { src: "/assets/luxora-checkout.png", url: "luxoraaa.vercel.app/detailsandpayment", alt: "Luxora checkout page with delivery details, coupon code, and payment method" },
-      { src: "/assets/luxora-orders.png", url: "luxoraaa.vercel.app/orders", alt: "Luxora order history page showing order status" },
+      { src: "/assets/luxora-home.png", url: "luxoraaa.vercel.app", alt: "Luxora storefront home page — online store of furniture inspired by nature", width: 800, height: 406 },
+      { src: "/assets/luxora-products.png", url: "luxoraaa.vercel.app/products", alt: "Luxora product grid with wooden furniture pieces", width: 800, height: 407 },
+      { src: "/assets/luxora-product-detail.png", url: "luxoraaa.vercel.app/products/...", alt: "Luxora product detail page for a sculptural curved wooden bookshelf", width: 800, height: 405 },
+      { src: "/assets/luxora-checkout.png", url: "luxoraaa.vercel.app/detailsandpayment", alt: "Luxora checkout page with delivery details, coupon code, and payment method", width: 1600, height: 803 },
+      { src: "/assets/luxora-orders.png", url: "luxoraaa.vercel.app/orders", alt: "Luxora order history page showing order status", width: 1600, height: 805 },
     ],
     problem: "Building a production e-commerce store requires robust inventory state management, reliable coupon logic, secure payment processing, and multi-tier role authorization without payment or cart discrepancies.",
     solution: "Architected a full-featured e-commerce platform featuring catalog management, persistent cart and wishlist collections, a flexible coupon engine, Razorpay payments, and a three-tier administrative dashboard.",
@@ -534,6 +536,65 @@ export const projects: Project[] = [
       "Certbot",
     ],
   },
+  {
+    index: "06 / DEVELOPER PORTFOLIO",
+    name: "Personal Portfolio",
+    badge: "Next.js · SEO / AEO / GEO",
+    year: "2026",
+    tagline: "This portfolio site — a fast, responsive Next.js 14 App Router site with custom light/dark theming, interactive case studies, and structured SEO, AEO, and GEO.",
+    liveUrl: "https://muhammedshafikt-fullstack-developer.vercel.app",
+    githubUrl: "https://github.com/muhammedShafiKT/Personal_Portfolio",
+    metrics: [
+      { label: "Framework", value: "Next.js 14 App Router" },
+      { label: "Language", value: "TypeScript 5" },
+      { label: "Styling", value: "Vanilla CSS Tokens" },
+      { label: "Discoverability", value: "SEO · AEO · GEO" },
+    ],
+    overview: "Personal developer portfolio for Muhammed Shafi KT, built with Next.js 14 (App Router), React 18, TypeScript, and custom CSS design tokens without external UI or animation frameworks. All profile, skill, project, timeline, and FAQ content is driven from a single typed source of truth in lib/data.ts, paired with semantic HTML, JSON-LD structured data, XML sitemap, robots.txt, and an llms.txt summary.",
+    features: [
+      "Light and dark theme toggle persisted in localStorage with prefers-color-scheme fallback and a pre-paint initialization script.",
+      "Interactive project case studies supporting screenshot carousels with a keyboard-accessible lightbox, stakeholder role tabs, RAG stage simulation, and architecture lane diagrams.",
+      "Filterable technical skills bento grid, animated terminal preview with one-click session copy, scroll progress indicator, and clipboard email copy toast.",
+      "SEO setup with canonical URL, unique metadata, static 1200×630 Open Graph image, Twitter card metadata, SVG icon, sitemap.xml, and robots.txt.",
+      "AEO and GEO support with a visible FAQ section, matching JSON-LD @graph (Person, WebSite, ProfilePage, FAQPage, and project entries), llms.txt, and crawler rules permitting search and AI bots.",
+      "Responsive layout with skip link, ARIA landmarks and tab states, descriptive image alt text, explicit image dimensions, and prefers-reduced-motion support.",
+    ],
+    decisionsTitle: "Engineering Highlights",
+    decisions: [
+      {
+        label: "Zero extra runtime UI libraries",
+        detail: "Uses only next, react, and react-dom in production dependencies; scroll reveals, theme tokens, and interactive widgets rely on native browser APIs and CSS.",
+      },
+      {
+        label: "Single source of truth",
+        detail: "Profile details, skills, project case studies, career timeline, and FAQ answers all live in lib/data.ts, keeping visible sections and JSON-LD structured data aligned.",
+      },
+      {
+        label: "Font and layout optimization",
+        detail: "Loads Inter, Space Grotesk, and JetBrains Mono via next/font/google with optional display to prevent font-swap layout shifts, lazy-loads offscreen screenshots with explicit dimensions, and renders full content statically.",
+      },
+    ],
+    deploymentTitle: "Architecture & Deployment",
+    authDeployment: "Built as a statically pre-rendered Next.js 14 App Router application with TypeScript strict configuration and hosted on Vercel, serving the PDF CV directly from /assets/Muhammed_Shafi_KT_Full_Stack_Developer.pdf.",
+    stackTable: [
+      { area: "Framework & Runtime", technologies: "Next.js 14 (App Router), React 18, TypeScript 5" },
+      { area: "Styling & Fonts", technologies: "Vanilla CSS custom properties, next/font/google (Inter, Space Grotesk, JetBrains Mono)" },
+      { area: "Search & AI Discovery", technologies: "Next.js Metadata API, JSON-LD (@graph), Open Graph image route, sitemap.xml, robots.txt, llms.txt" },
+      { area: "Hosting & Source", technologies: "Vercel, Git & GitHub" },
+    ],
+    stack: [
+      "Next.js 14",
+      "React 18",
+      "TypeScript",
+      "HTML5",
+      "CSS3",
+      "JSON-LD",
+      "SEO",
+      "AEO",
+      "GEO",
+      "Vercel",
+    ],
+  },
 ];
 
 export type TimelineItem = {
@@ -559,7 +620,7 @@ export const timeline: TimelineItem[] = [
     ],
   },
   {
-    date: "EXPECTED GRADUATION: 2026",
+    date: "EXPECTED GRADUATION: 2027",
     role: "Bachelor of Computer Applications (BCA)",
     org: "Sree Narayana Guru Open University (SGOU) · Kerala, India",
     badge: "Education",
@@ -570,11 +631,50 @@ export const timeline: TimelineItem[] = [
   },
 ];
 
+export type FaqItem = {
+  question: string;
+  answer: string;
+};
+
+export const faqItems: FaqItem[] = [
+  {
+    question: "Who is Muhammed Shafi KT (Shafi)?",
+    answer:
+      "Muhammed Shafi KT is a Full Stack Developer (MERN) based in Calicut, Kerala, India, with 1 year of hands-on experience building scalable web applications with React.js, Next.js, Node.js, Express.js, MongoDB, and TypeScript. He currently works as a Full Stack Developer Intern at Bridgeon Solutions and is pursuing a BCA at Sree Narayana Guru Open University (SGOU), expected to graduate in 2027.",
+  },
+  {
+    question: "What does Muhammed Shafi KT build?",
+    answer:
+      "He builds full-stack web applications, REST APIs, microservices, real-time systems, and AI-powered features. His featured projects include InsightFlow (an AI-powered data analytics platform), EventOS (a multi-role event and venue management platform), KnowledgeHub (a document-to-RAG knowledge platform), Luxora (a full-stack e-commerce platform), a microservices-based Mini Billing System, and this Next.js portfolio.",
+  },
+  {
+    question: "What is Shafi's core technical stack?",
+    answer:
+      "His primary stack covers JavaScript, TypeScript, and Python; React.js, Next.js, Redux Toolkit, and Tailwind CSS on the frontend; Node.js, Express.js, FastAPI, Socket.IO, BullMQ, and Zod on the backend; MongoDB, PostgreSQL, Prisma, Redis, DuckDB, and pgvector for data; and Docker, AWS EC2/S3, Cloudflare R2, Nginx, GitHub Actions CI/CD, and Vercel for cloud and deployment.",
+  },
+  {
+    question: "Does Shafi have experience with AI and RAG pipelines?",
+    answer:
+      "Yes. He has built document-to-RAG pipelines covering text extraction, chunking, embedding generation, and vector similarity search using PostgreSQL with pgvector, Python FastAPI microservices, Google Gemini, and the OpenAI SDK, as well as dataset profiling and automated dashboard generation in InsightFlow.",
+  },
+  {
+    question: "Where is Shafi located, and is he open to opportunities?",
+    answer:
+      "Muhammed Shafi KT is based in Calicut, Kerala, India, and is open to Full Stack Developer (MERN), backend, and AI-integration engineering roles.",
+  },
+  {
+    question: "How can I contact Shafi or view his resume?",
+    answer:
+      "You can email him at muhammedshafikt85@gmail.com, call +91 81378 32789, connect on GitHub (github.com/muhammedShafiKT) or LinkedIn (linkedin.com/in/muhammedshafikt), or download his latest CV PDF directly from this portfolio.",
+  },
+];
+
 export const navItems = [
   { href: "#about", label: "About" },
   { href: "#capabilities", label: "Skills" },
   { href: "#work", label: "Projects" },
   { href: "#experience", label: "Experience" },
+  { href: "#faq", label: "FAQ" },
   { href: "#contact", label: "Contact" },
 ];
 

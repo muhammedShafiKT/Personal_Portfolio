@@ -87,7 +87,6 @@ export default function Terminal() {
           type="button"
           className="term-copy-btn"
           onClick={handleCopySession}
-          aria-label="Copy terminal log"
         >
           {copied ? "Copied ✓" : "Copy Session"}
         </button>

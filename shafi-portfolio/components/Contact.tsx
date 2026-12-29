@@ -11,7 +11,7 @@ export default function Contact() {
     <section className="section section-bordered" id="contact">
       <div className="wrap">
         <Reveal className="section-head">
-          <span className="eyebrow">05 — Get In Touch</span>
+          <span className="eyebrow">06 — Get In Touch</span>
           <h2 className="section-title">Let&apos;s build something exceptional.</h2>
           <p className="section-sub">
             Actively open to Full Stack Developer (MERN), Backend, and AI integration engineering roles.
