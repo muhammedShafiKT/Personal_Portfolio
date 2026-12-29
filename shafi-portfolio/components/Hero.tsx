@@ -55,11 +55,10 @@ export default function Hero() {
               </a>
               <a
                 href={profile.resumePath}
-                target="_blank"
-                rel="noopener noreferrer"
+                download="Muhammed_Shafi_KT_Full_Stack_Developer.pdf"
                 className="btn btn-ghost"
               >
-                Download CV (PDF) ↗
+                Download CV (PDF) ↓
               </a>
               <a href="#contact" className="btn btn-ghost">
                 Initialize Contact

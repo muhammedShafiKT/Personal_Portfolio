@@ -6,12 +6,15 @@ import About from "@/components/About";
 import Capabilities from "@/components/Capabilities";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
+import FAQ from "@/components/FAQ";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import StructuredData from "@/components/StructuredData";
 
 export default function Home() {
   return (
     <>
+      <StructuredData />
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -24,6 +27,7 @@ export default function Home() {
         <Capabilities />
         <Projects />
         <Experience />
+        <FAQ />
         <Contact />
       </main>
       <Footer />

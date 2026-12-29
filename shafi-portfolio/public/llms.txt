@@ -1,0 +1,41 @@
+# Muhammed Shafi KT
+
+> Full Stack Developer (MERN) based in Calicut, Kerala, India, with 1 year of hands-on experience building scalable web applications, REST APIs, microservices, and RAG AI pipelines using React.js, Next.js, Node.js, Express.js, MongoDB, PostgreSQL, TypeScript, Docker, Redis, and AWS.
+
+## Profile
+
+- Name: Muhammed Shafi KT
+- Role: Full Stack Developer (MERN)
+- Current Position: Full Stack Developer Intern at Bridgeon Solutions, Kerala, India (November 2025 – Present)
+- Education: Bachelor of Computer Applications (BCA), Sree Narayana Guru Open University (SGOU), Kerala (Expected Graduation: 2027)
+- Location: Calicut, Kerala, India
+- Availability: Open to Full Stack Developer (MERN), backend, and AI-integration engineering opportunities
+
+## Contact & Links
+
+- Portfolio: https://muhammedshafikt-fullstack-developer.vercel.app
+- GitHub: https://github.com/muhammedShafiKT
+- LinkedIn: https://www.linkedin.com/in/muhammedshafikt
+- Email: muhammedshafikt85@gmail.com
+- Phone: +91 81378 32789
+- Resume (PDF): https://muhammedshafikt-fullstack-developer.vercel.app/assets/Muhammed_Shafi_KT_Full_Stack_Developer.pdf
+
+## Technical Skills
+
+- Languages: JavaScript, TypeScript, Python, HTML5, CSS3
+- Frontend: React.js, Next.js, Redux Toolkit, Tailwind CSS, Recharts, SEO, AEO, GEO
+- Backend & APIs: Node.js, Express.js, FastAPI, REST API Development, Microservices, Socket.IO, BullMQ, Zod
+- Databases & Vector: MongoDB, Mongoose, PostgreSQL, Prisma, Redis, DuckDB, pgvector
+- Cloud & DevOps: AWS EC2, AWS S3, Cloudflare R2, Vercel, Docker, GitHub Actions CI/CD, Nginx
+- Auth & Security: JWT, Refresh Tokens, Google OAuth, Role-Based Access Control, Bcrypt, Cookie-Based Authentication
+- AI & Analytics: RAG Pipelines, Embeddings, OpenAI SDK, LLM Integration, Data Profiling, Dashboard Generation
+- Tools & Integrations: Git, GitHub, Postman, Vite, Razorpay, Cloudinary, Puppeteer
+
+## Projects
+
+- [InsightFlow](https://insightflow-ai88.vercel.app): AI-powered data analytics platform (2026) that turns raw CSV and Excel datasets into interactive dashboards using a multi-stage pipeline with DuckDB over Cloudflare R2, Redis/BullMQ background jobs, Socket.IO real-time updates, Puppeteer PDF reports, and OpenAI SDK Q&A. Source: https://github.com/muhammedShafiKT/Insights-Flow-AI
+- [EventOS](https://eventapp-psi.vercel.app): Multi-role event and venue management team project (2026) covering venue booking, ticketing, check-in, certificates, and a RAG-powered chatbot across organizers, venue owners, attendees, and admins. Built the Event module, extended the admin dashboard, integrated httpOnly cookie JWT and Google OAuth with organization-based RBAC, and Dockerized the backend with CI/CD. Source: https://github.com/eventsos03-star/eventapp
+- KnowledgeHub: RAG knowledge platform (2026) built with Next.js, TypeScript, Node.js, PostgreSQL, Prisma, pgvector, Python FastAPI, and Google Gemini for document extraction, chunking, vector embeddings, and semantic retrieval. Source: https://github.com/muhammedShafiKT/KnowledgeHub
+- [Luxora](https://luxoraaa.vercel.app): Full-stack e-commerce platform (2026) built with React.js, Node.js, Express.js, and MongoDB featuring product management, cart, wishlist, dynamic coupons, three-tier RBAC, JWT/Google OAuth, Razorpay payments, and Cloudinary media management. Source: https://github.com/muhammedShafiKT/E-commerce-frontend-backened-
+- Mini Billing System: Microservices-based billing application (2026) built for the Kabani Tech Round 2 practical assessment with Next.js 15, API Gateway, Auth and Billing Express services, MongoDB Atlas, Redis/BullMQ notifications with Socket.IO, Docker, GitHub Actions, AWS EC2, and Nginx. Source: https://github.com/muhammedShafiKT/assessment-billing-system
+- [Personal Portfolio](https://muhammedshafikt-fullstack-developer.vercel.app): This developer portfolio built with Next.js 14 (App Router), React 18, TypeScript, and custom CSS tokens with light/dark mode, interactive case study views, visible FAQ, JSON-LD structured data, sitemap.xml, robots.txt, and llms.txt. Source: https://github.com/muhammedShafiKT/Personal_Portfolio

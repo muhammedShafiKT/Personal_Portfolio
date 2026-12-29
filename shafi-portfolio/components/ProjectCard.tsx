@@ -133,7 +133,14 @@ export default function ProjectCard({
                   style={{ width: "100%", padding: 0 }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={shot.src} alt={shot.alt} loading="lazy" />
+                  <img
+                    src={shot.src}
+                    alt={shot.alt}
+                    width={shot.width}
+                    height={shot.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </button>
               </div>
             ))}
@@ -244,7 +251,7 @@ export default function ProjectCard({
         <div className="modules-grid" aria-label="Core commerce modules">
           {project.commerceModules.map((mod) => (
             <div className="module-card" key={mod.name}>
-              <h5>{mod.name}</h5>
+              <h4>{mod.name}</h4>
               <p>{mod.detail}</p>
             </div>
           ))}

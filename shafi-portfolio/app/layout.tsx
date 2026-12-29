@@ -1,56 +1,67 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { profile } from "@/lib/data";
 import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
-  display: "swap",
+  display: "optional",
 });
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-display",
-  display: "swap",
+  display: "optional",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
-  display: "swap",
+  display: "optional",
 });
 
+const siteUrl = profile.portfolioUrl.replace(/\/$/, "");
+const siteTitle = `${profile.name} | ${profile.title}`;
+const siteDescription =
+  "Muhammed Shafi KT is a Full Stack Developer (MERN) in Calicut, Kerala, India with 1 year of hands-on experience building scalable applications with React.js, Next.js, Node.js, Express.js, MongoDB, TypeScript, Docker, Redis, AWS, and RAG AI pipelines.";
+
 export const metadata: Metadata = {
-  title: "Muhammed Shafi KT | Full Stack Developer (MERN)",
-  description:
-    "Muhammed Shafi KT is a Full Stack Developer (MERN) with 1 year of hands-on experience building scalable full-stack applications with React.js, Node.js, MongoDB, TypeScript, Docker, Redis, AWS, and RAG AI pipelines.",
-  keywords: [
-    "Muhammed Shafi KT",
-    "Full Stack Developer",
-    "MERN Stack Developer",
-    "React.js",
-    "Node.js",
-    "TypeScript",
-    "MongoDB",
-    "FastAPI",
-    "RAG",
-    "Redis",
-    "Docker",
-    "AWS",
-  ],
-  authors: [{ name: "Muhammed Shafi KT" }],
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: siteTitle,
+    template: `%s | ${profile.name}`,
+  },
+  description: siteDescription,
+  alternates: {
+    canonical: "/",
+  },
+  authors: [{ name: profile.name, url: siteUrl }],
+  creator: profile.name,
+  publisher: profile.name,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "Muhammed Shafi KT | Full Stack Developer (MERN)",
-    description:
-      "MERN Stack Developer with 1 year of hands-on experience building scalable full-stack applications with React.js, Node.js, MongoDB, and TypeScript. Skilled in REST APIs, JWT/OAuth authentication, Docker, Redis, AWS, and RAG pipelines.",
+    title: siteTitle,
+    description: siteDescription,
     type: "website",
-    url: "https://muhammedshafikt-fullstack-developer.vercel.app",
+    url: siteUrl,
+    siteName: `${profile.name} — Portfolio`,
+    locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Muhammed Shafi KT | Full Stack Developer (MERN)",
-    description:
-      "MERN Stack Developer with 1 year of hands-on experience building scalable full-stack applications with React.js, Node.js, MongoDB, and TypeScript.",
+    title: siteTitle,
+    description: siteDescription,
   },
 };
 

@@ -58,7 +58,7 @@ export default function Header() {
     <>
       <header id="site-header" className={scrolled ? "scrolled" : ""}>
         <div className="wrap nav-container">
-          <a href="#" className="logo" aria-label="Muhammed Shafi KT Home">
+          <a href="#" className="logo" aria-label="MS shafi.dev — Muhammed Shafi KT home">
             <span className="logo-mark">MS</span>
             <span>
               shafi<span style={{ color: "var(--accent)" }}>.</span>dev
@@ -142,8 +142,7 @@ export default function Header() {
           <ThemeToggle compact />
           <a
             href={profile.resumePath}
-            target="_blank"
-            rel="noopener noreferrer"
+            download="Muhammed_Shafi_KT_Full_Stack_Developer.pdf"
             className="btn btn-primary"
             style={{ flex: 1, justifyContent: "center" }}
             onClick={() => setMenuOpen(false)}

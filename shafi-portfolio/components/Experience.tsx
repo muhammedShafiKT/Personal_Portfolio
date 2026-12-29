@@ -59,8 +59,7 @@ export default function Experience() {
           <div className="resume-banner-actions">
             <a
               href={profile.resumePath}
-              target="_blank"
-              rel="noopener noreferrer"
+              download="Muhammed_Shafi_KT_Full_Stack_Developer.pdf"
               className="btn btn-primary"
             >
               Download CV (PDF) ↓

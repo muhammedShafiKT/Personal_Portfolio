@@ -20,14 +20,20 @@ npm start
 
 Deploy straight to Vercel — `vercel` or push to a GitHub repo and import it in the Vercel dashboard.
 
-## Before you go live
+## Content & profile URLs
 
-Open `lib/data.ts` and fill in:
+Profile links (`profile.github`, `profile.linkedin`, `profile.portfolioUrl`) and resume path (`profile.resumePath`) are configured in `lib/data.ts`.
 
-- `profile.github` — your real GitHub profile URL
-- `profile.linkedin` — your real LinkedIn profile URL
+## Search & AI discoverability
 
-These currently point to `#` because the source resume only listed "GitHub" / "LinkedIn" as link labels — the underlying URLs weren't available.
+- `app/layout.tsx` — canonical URL, unique metadata, Open Graph & Twitter card metadata
+- `app/opengraph-image.png` — static Open Graph preview image (1200×630)
+- `app/icon.svg` — site favicon
+- `app/sitemap.ts` — XML sitemap (`/sitemap.xml`)
+- `app/robots.ts` — crawler directives allowing search and AI crawlers (`/robots.txt`)
+- `public/llms.txt` — factual Markdown summary for AI search and answer engines
+- `components/FAQ.tsx` — visible FAQ matching the `FAQPage` JSON-LD structured data
+- `components/StructuredData.tsx` — JSON-LD `@graph` (`Person`, `WebSite`, `ProfilePage`, `FAQPage`, and `ItemList` of projects)
 
 ## Editing content
 
